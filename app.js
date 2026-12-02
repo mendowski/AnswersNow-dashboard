@@ -8,6 +8,8 @@
   var DEFAULT_OWNER = 'Case Manager 1';
   var DEFAULT_DUE = 'Dec 9, 2026';
   var clientIndex = 1;
+  var SAVED_BANNER_MS = 3000;
+  var savedTimer = null;
 
   // ---------- Header theme ----------
   function setHeader(theme) {
@@ -31,6 +33,7 @@
   // ---------- Screens ----------
   function show(screen) {
     if (SCREENS.indexOf(screen) === -1) screen = 'plan';
+    if (savedTimer && screen !== 'saved') { clearTimeout(savedTimer); savedTimer = null; }
     body.setAttribute('data-screen', screen);
     if (location.hash !== '#' + screen) history.replaceState(null, '', location.pathname + location.search + '#' + screen);
     window.scrollTo(0, 0);
@@ -76,7 +79,12 @@
     var el = e.target.closest('[data-action]');
     if (!el) return;
     var action = el.getAttribute('data-action');
-    if (action === 'save') { e.preventDefault(); applyPlan(); show('saved'); }
+    if (action === 'save') {
+      e.preventDefault(); applyPlan(); show('saved');
+      // Show the "Saved" banner for a few seconds, then settle on the default view
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(function () { savedTimer = null; show('default'); }, SAVED_BANNER_MS);
+    }
     if (action === 'save-next') { e.preventDefault(); applyPlan(); nextClient(); }
     if (action === 'edit') { show('plan'); }
     if (action === 'next-client') { nextClient(); }
