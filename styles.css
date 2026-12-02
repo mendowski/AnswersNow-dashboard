@@ -368,7 +368,6 @@ body[data-header="light"] .reason { background: var(--surface); }
 body[data-header="light"] .plan,
 body[data-header="light"] .next-action { background: #fafafa; }
 body[data-header="light"] .data-box { border: 1px solid var(--stroke); }
-body[data-header="light"] .dark-only { display: none; }
 
 /* ---------- Screen states ---------- */
 [data-show] { display: none; }
