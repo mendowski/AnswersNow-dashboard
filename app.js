@@ -31,19 +31,46 @@
   });
 
   // ---------- Screens ----------
-  function show(screen) {
+  // Each screen change adds a browser history entry, so the Back button
+  // (and the browser's own back) return to the previous screen.
+  var backBtn = document.querySelector('[data-action="back"]');
+  var depth = 0; // how many screens we've moved forward within the prototype
+
+  function render(screen) {
     if (SCREENS.indexOf(screen) === -1) screen = 'plan';
     if (savedTimer && screen !== 'saved') { clearTimeout(savedTimer); savedTimer = null; }
     body.setAttribute('data-screen', screen);
-    if (location.hash !== '#' + screen) history.replaceState(null, '', location.pathname + location.search + '#' + screen);
+    backBtn.hidden = (screen === 'plan');
     window.scrollTo(0, 0);
+    return screen;
+  }
+
+  function url(screen) { return location.pathname + location.search + '#' + screen; }
+
+  // mode: 'push' adds a history entry, 'replace' swaps the current one
+  function show(screen, mode) {
+    screen = render(screen);
+    var state = { screen: screen, depth: depth, client: clientIndex };
+    if (mode === 'push') { depth += 1; state.depth = depth; history.pushState(state, '', url(screen)); }
+    else { history.replaceState(state, '', url(screen)); }
+  }
+
+  function goBack() {
+    if (depth > 0) { history.back(); }
+    else { show('plan', 'replace'); } // opened straight on a later screen: Back goes to the first one
   }
 
   function readHash() {
     return (location.hash || '#plan').replace('#', '').split('?')[0];
   }
-  window.addEventListener('hashchange', function () { show(readHash()); });
-  show(readHash());
+
+  window.addEventListener('popstate', function (e) {
+    var st = e.state || {};
+    depth = st.depth || 0;
+    if (st.client) setClient(st.client);
+    render(st.screen || readHash());
+  });
+  show(readHash(), 'replace');
 
   // ---------- Plan → Saved ----------
   var actionSel = document.getElementById('action');
@@ -69,10 +96,14 @@
     });
   }
 
-  function nextClient() {
-    clientIndex = clientIndex % 29 + 1;
+  function setClient(i) {
+    clientIndex = i;
     document.querySelectorAll('[data-client-index]').forEach(function (n) { n.textContent = clientIndex; });
-    show('default');
+  }
+
+  function nextClient() {
+    setClient(clientIndex % 29 + 1);
+    show('default', 'push');
   }
 
   document.addEventListener('click', function (e) {
@@ -80,13 +111,15 @@
     if (!el) return;
     var action = el.getAttribute('data-action');
     if (action === 'save') {
-      e.preventDefault(); applyPlan(); show('saved');
+      e.preventDefault(); applyPlan(); show('saved', 'push');
       // Show the "Saved" banner for a few seconds, then settle on the default view
+      // (replaces the Saved step, so Back from the default view returns to the plan)
       clearTimeout(savedTimer);
-      savedTimer = setTimeout(function () { savedTimer = null; show('default'); }, SAVED_BANNER_MS);
+      savedTimer = setTimeout(function () { savedTimer = null; show('default', 'replace'); }, SAVED_BANNER_MS);
     }
     if (action === 'save-next') { e.preventDefault(); applyPlan(); nextClient(); }
-    if (action === 'edit') { show('plan'); }
+    if (action === 'edit') { show('plan', 'push'); }
+    if (action === 'back') { goBack(); }
     if (action === 'next-client') { nextClient(); }
   });
 

@@ -80,7 +80,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   line-height: 20px;
   text-decoration: none;
 }
-.ch-pager { display: flex; align-items: center; gap: 16px; }
+.back-link { background: none; border: 0; padding: 0; cursor: pointer; }
+.back-link[hidden] { display: none; }
+.ch-pager { display: flex; align-items: center; gap: 16px; margin-left: auto; }
 .pager-count { font-weight: 700; font-size: 14px; line-height: 18px; }
 .round-btn {
   width: 46px; height: 46px;
