@@ -1,55 +1,237 @@
-Escalated clients
-1 of 29
-Client
-Client A
-ID 100001 Zero Therapy
-Client profile Client account
-State
-VA
-Plan
-Health Plan A
-Authorized
-5.41 hrs/wk
-BCBA
-BCBA 1
-Case manager
-Case Manager 1
-Reason
-See evidence Change reason Clear reason...
-RCM Hold (denial / no active ins / OON cost)
-8“Insurance Hold” cancels
-0 hbilling on hold/denied
-The last action didn’t work. Plan the next one.
-Plan the next action
-1
-Action
-                    Suggested: RCM to confirm auth status with payer and update portal
-                  
-Notes about this client
-2
-Owner
-                    Choose an owner
-                    Case Manager 1
-                    BCBA 1
-                    RCM team
-                  
-Due date
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnswersNow dashboard prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-header="dark" data-screen="plan">
 
-⌘↵ saves and opens the next client ↓↑ move without saving
-Save Save and next ➜
-Saved. Next action planned.
-Next action
-In progress
-RCM to confirm auth status with payer and update portal
-OwnerCase Manager 1
-Due dateDec 9, 2026
+  <!-- ============ Client header ============ -->
+  <header class="client-header">
+    <div class="ch-inner">
+      <nav class="ch-nav" aria-label="Client navigation">
+        <a class="back-link" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          Escalated clients
+        </a>
+        <div class="ch-pager">
+          <button class="round-btn" type="button" aria-label="Previous client">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+          <span class="pager-count"><span data-client-index>1</span> of 29</span>
+          <button class="round-btn" type="button" aria-label="Next client" data-action="next-client">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </button>
+          <button class="round-btn" type="button" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </nav>
 
-Edit plan Next client➜
-Close out this client + Add another reason
-Progress
-	1	[DATE] Flagged automatically “Insurance Hold” cancels started.
-	2	[DATE] Reason confirmed: RCM Hold Confirmed.
-	3	[DATE] Earlier action (1) [Earlier action text] · Owner [owner] · due [date]
-	4	[DATE] Didn’t work [Why it didn’t work]
-	5	TODAY Action 2 planned RCM to confirm auth status with payer and update portal · Owner Case Manager 1 · due Dec 9, 2026
-Dark header Light header
+      <div class="ch-client">
+        <div class="ch-identity">
+          <p class="eyebrow">Client</p>
+          <div class="ch-name-row">
+            <h1 class="client-name">Client A</h1>
+            <span class="tag tag-id">ID 100001</span>
+            <span class="tag tag-critical"><span class="tag-dot" aria-hidden="true"></span>Zero Therapy</span>
+          </div>
+        </div>
+        <div class="ch-cta">
+          <a class="btn-outline" href="#">Client profile</a>
+          <a class="btn-soft" href="#">Client account</a>
+        </div>
+      </div>
+
+      <dl class="ch-meta">
+        <div class="meta-cell">
+          <svg class="meta-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <div><dt>State</dt><dd>VA</dd></div>
+        </div>
+        <div class="meta-cell">
+          <svg class="meta-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-dark" d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><g class="i-light"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>
+          <div><dt>Plan</dt><dd>Health Plan A</dd></div>
+        </div>
+        <div class="meta-cell">
+          <svg class="meta-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-dark"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g><g class="i-light"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>
+          <div><dt>Authorized</dt><dd>5.41 hrs/wk</dd></div>
+        </div>
+        <div class="meta-cell">
+          <svg class="meta-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-dark"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></g><g class="i-light"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>
+          <div><dt>BCBA</dt><dd>BCBA 1</dd></div>
+        </div>
+        <div class="meta-cell">
+          <svg class="meta-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-dark"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></g><g class="i-light"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>
+          <div><dt>Case manager</dt><dd>Case Manager 1</dd></div>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <!-- ============ Case workspace ============ -->
+  <main class="workspace">
+    <div class="main-col">
+      <section class="case-card" aria-label="Reason and next action">
+
+        <div class="reason">
+          <div class="reason-top">
+            <h2 class="eyebrow eyebrow-muted">Reason</h2>
+            <div class="reason-links">
+              <a href="#">See evidence</a>
+              <a href="#">Change reason</a>
+              <a href="#">Clear reason...</a>
+            </div>
+          </div>
+          <div class="reason-body">
+            <p class="reason-title">RCM Hold (denial / no active ins / OON cost)</p>
+            <div class="reason-stats">
+              <div class="stat stat-critical"><strong>8</strong><span>“Insurance Hold” cancels</span></div>
+              <div class="stat"><strong>0 h</strong><span>billing on hold/denied</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plan screen -->
+        <div class="banner banner-warning" data-show="plan" role="status">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>
+          The last action didn’t work. Plan the next one.
+        </div>
+
+        <form class="plan" data-show="plan" novalidate>
+          <h3 class="section-title">Plan the next action</h3>
+
+          <div class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="step-body">
+              <div class="field">
+                <label for="action">Action</label>
+                <div class="select-wrap">
+                  <select id="action">
+                    <option>Suggested: RCM to confirm auth status with payer and update portal</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="notes">Notes about this client</label>
+                <textarea id="notes" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="step-body step-row">
+              <div class="field">
+                <label for="owner">Owner</label>
+                <div class="select-wrap">
+                  <select id="owner">
+                    <option value="">Choose an owner</option>
+                    <option>Case Manager 1</option>
+                    <option>BCBA 1</option>
+                    <option>RCM team</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="due">Due date</label>
+                <input id="due" type="date">
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <div class="plan-footer">
+            <div class="commands" aria-hidden="true">
+              <span class="cmd"><kbd>⌘</kbd><kbd>↵</kbd> saves and opens the next client</span>
+              <span class="cmd"><kbd>↓</kbd><kbd>↑</kbd> move without saving</span>
+            </div>
+            <div class="plan-buttons">
+              <button type="button" class="btn btn-secondary" data-action="save">Save</button>
+              <button type="submit" class="btn btn-primary" data-action="save-next">Save and next ➜</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Saved screen -->
+        <div class="banner banner-success" data-show="saved" role="status">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
+          Saved. Next action planned.
+        </div>
+
+        <!-- Saved + Default screens -->
+        <div class="next-action" data-show="saved default">
+          <div class="na-title-row">
+            <h3 class="section-title">Next action</h3>
+            <span class="tag tag-success">In progress</span>
+          </div>
+          <p class="na-text" data-out="action">RCM to confirm auth status with payer and update portal</p>
+          <div class="na-data">
+            <div class="data-box"><span>Owner</span><strong data-out="owner">Case Manager 1</strong></div>
+            <div class="data-box"><span>Due date</span><strong data-out="due">Dec 9, 2026</strong></div>
+          </div>
+          <hr class="divider">
+          <div class="na-footer">
+            <button type="button" class="btn btn-secondary" data-action="edit">Edit plan</button>
+            <button type="button" class="btn btn-primary" data-action="next-client">Next client➜</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta-row">
+        <a class="btn-wide btn-wide-white" href="#">Close out this client</a>
+        <a class="btn-wide btn-wide-brand" href="#">+ Add another reason</a>
+      </div>
+    </div>
+
+    <aside class="progress" aria-label="Progress">
+      <h2 class="progress-title">Progress</h2>
+      <ol class="timeline">
+        <li class="tl-item">
+          <span class="tl-marker tl-grey" aria-hidden="true"></span>
+          <p class="tl-date">[DATE]</p>
+          <p class="tl-title">Flagged automatically</p>
+          <p class="tl-body">“Insurance Hold” cancels started.</p>
+        </li>
+        <li class="tl-item">
+          <span class="tl-marker tl-grey" aria-hidden="true"></span>
+          <p class="tl-date">[DATE]</p>
+          <p class="tl-title">Reason confirmed: RCM Hold</p>
+          <p class="tl-body">Confirmed.</p>
+        </li>
+        <li class="tl-item">
+          <span class="tl-marker tl-grey" aria-hidden="true"></span>
+          <p class="tl-date">[DATE]</p>
+          <p class="tl-title">Earlier action (1)</p>
+          <p class="tl-body">[Earlier action text] · Owner [owner] · due [date]</p>
+        </li>
+        <li class="tl-item">
+          <span class="tl-marker tl-red" aria-hidden="true"></span>
+          <p class="tl-date">[DATE]</p>
+          <p class="tl-title tl-title-red">Didn’t work</p>
+          <p class="tl-body">[Why it didn’t work]</p>
+        </li>
+        <li class="tl-item tl-last">
+          <span class="tl-marker" data-marker="today" aria-hidden="true"></span>
+          <p class="tl-date">TODAY</p>
+          <p class="tl-title tl-title-brand">Action 2 planned</p>
+          <p class="tl-body" data-out="timeline">RCM to confirm auth status with payer and update portal · Owner Case Manager 1 · due Dec 9, 2026</p>
+        </li>
+      </ol>
+    </aside>
+  </main>
+
+  <!-- ============ Prototype control: header theme ============ -->
+  <div class="proto-toggle" role="group" aria-label="Header style">
+    <button type="button" data-header-set="dark" aria-pressed="true">Dark header</button>
+    <button type="button" data-header-set="light" aria-pressed="false">Light header</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
